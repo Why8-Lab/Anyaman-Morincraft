@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anyaman Nusantara</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{--coklat:#5c3b23;--krem:#f5efe6;--hijau:#6b8e23;--bg:#f5efe6;--text:#212529}
+    [data-theme="dark"]{--bg:#1f1f1f;--text:#f1f1f1}
+    body{background:var(--bg);color:var(--text);transition:.3s}
+    .navbar{background:var(--coklat)!important}
+    .btn-primary{background:var(--hijau);border:none}
+    footer{background:var(--coklat)}
+    
+    /* Carousel Custom Styling */
+    .carousel-item {
+      height: 450px;
+      background-color: #333;
+    }
+    .carousel-item img {
+      object-fit: cover;
+      height: 100%;
+      opacity: 0.7;
+    }
+    .carousel-caption {
+      bottom: 25%;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .card:hover{transform:translateY(-5px);transition:.3s}
+    .wa-float{position:fixed;bottom:20px;right:20px;z-index:999}
+
+    /* FAQ warna sebelum dan sesudah ditekan */
+
+.accordion-button {
+  background-color: #5c3b23; /* coklat muda saat belum ditekan */
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.accordion-button.collapsed {
+  background-color: #5c3b23; /* warna saat belum dibuka */
+  color: #ffffff;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #5c3b23 !important; /* coklat tua saat ditekan */
+  color: white !important;
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: #5c3b23;
+}
+
+.accordion-button::after {
+  filter: brightness(0.5);
+}
+
+.accordion-button:not(.collapsed)::after {
+  filter: brightness(0) invert(1);
+}
+
+#testimoni h3 {
+  color: #212529;
+  font-weight: bold;
+}
+
+#testimoni .card {
+  border: none;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+#testimoni .card:hover {
+  transform: translateY(-5px);
+}
+
+#testimoni h5 {
+  color: #5c3b23;
+  margin-top: 10px;
+}
+
+#testimoni p {
+  font-style: italic;
+}
+
+#testimoni small {
+  color: #888;
+}
+
+/* footer */
+footer a:hover {
+  color: #ffd700 !important;
+  transform: scale(1.2);
+  transition: 0.2s;
+}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">🧺 Anyaman Morincraft</a>
+    <div class="d-flex gap-2">
+      <input id="searchBox" class="form-control form-control-sm" placeholder="Cari produk..." style="width:150px">
+      <button class="btn btn-sm btn-warning" onclick="toggleTheme()">🌙</button>
+      <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#checkoutModal">🛒 <span id="cartCount">0</span></button>
+      <a href="#tentang" class="btn btn-sm btn-outline-light">Tentang Kami</a>
+      <a href="#testimoni" class="btn btn-sm btn-outline-light">Testimoni</a>
+      <a href="#faq" class="btn btn-sm btn-outline-light">FAQ</a>
+      <a href="#kontak" class="btn btn-sm btn-outline-light">Kontak</a>
+    </div>
+  </div>
+</nav>
+
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://images.tokopedia.net/img/cache/700/VqbcmM/2022/6/6/8ace3721-ef59-4d1f-9e0b-99f9cc75761e.jpg.webp" class="d-block w-100" alt="Slide 1">
+      <div class="carousel-caption">
+        <h1 class="display-4 fw-bold">Anyaman Tradisional</h1>
+        <p class="lead">Sentuhan seni klasik untuk hunian modern Anda.</p>
+        <a href="#produk" class="btn btn-warning btn-lg">Belanja Sekarang</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://www.rorokenes.com/wp-content/uploads/2022/03/dukung-tas-anyam-rorokenes-umkm-brand-asli-indonesia.jpg" class="d-block w-100" alt="Slide 2">
+      <div class="carousel-caption">
+        <h1 class="display-4 fw-bold">Kualitas Ekspor</h1>
+        <p class="lead">Dibuat dengan teliti oleh tangan terampil pengrajin Kulon Progo.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://png.pngtree.com/thumb_back/fh260/background/20231231/pngtree-bamboo-weave-basket-exploring-earthy-textures-image_13859781.png" class="d-block w-100" alt="Slide 3">
+      <div class="carousel-caption">
+        <h1 class="display-4 fw-bold">Ramah Lingkungan</h1>
+        <p class="lead">Menggunakan bahan alam yang berkelanjutan dan estetik.</p>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<section id="tentang" class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-md-6">
+        <h2>Tentang Kami</h2>
+        <p>Anyaman Morincraft adalah usaha kerajinan tangan lokal dari Kulon Progo yang menghadirkan produk anyaman berkualitas, ramah lingkungan, dan bernilai seni tinggi untuk kebutuhan rumah maupun fashion. Kami mengutamakan kualitas, keindahan, dan kepuasan pelanggan dalam setiap produk yang kami hasilkan.</p>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="https://images.tokopedia.net/img/cache/700/VqbcmM/2022/6/6/8ace3721-ef59-4d1f-9e0b-99f9cc75761e.jpg.webp" class="img-fluid rounded shadow" alt="Tentang Kami">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="container text-center">
+    <h3 class="mb-3">Koleksi Kami</h3>
+    <div class="btn-group">
+      <button class="btn btn-outline-secondary" onclick="filterProduk('all')">Semua</button>
+      <button class="btn btn-outline-secondary" onclick="filterProduk('tas')">Tas</button>
+      <button class="btn btn-outline-secondary" onclick="filterProduk('keranjang')">Keranjang</button>
+      <button class="btn btn-outline-secondary" onclick="filterProduk('tikar')">Tikar</button>
+    </div>
+  </div>
+</section>
+
+<section id="produk" class="pb-5">
+  <div class="container">
+    <div class="row g-4" id="produkList"></div>
+  </div>
+</section>
+
+<div class="modal fade" id="checkoutModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Keranjang Belanja</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul id="cartItems" class="list-group mb-3"></ul>
+        <h5>Total: Rp <span id="totalHarga">0</span></h5>
+        <input class="form-control mb-2" placeholder="Nama">
+        <input class="form-control mb-2" placeholder="Alamat">
+        <button class="btn btn-success w-100">Pesan Sekarang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="https://wa.me/628000000000" target="_blank" class="wa-float">
+  <img src="https://cdn-icons-png.flaticon.com/512/220/220236.png" width="60">
+</a>
+
+<section id="testimoni" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Testimoni Pelanggan</h2>
+
+    <div class="row g-4">
+
+      <!-- Testimoni 1 -->
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm p-3">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg"
+               class="rounded-circle mx-auto"
+               style="width:100px; height:100px; object-fit:cover;"
+               alt="">
+          <div class="card-body">
+            <h5>Budi Santoso</h5>
+            <p>"Anyamannya rapi dan kuat. Cocok untuk dekorasi rumah!"</p>
+            <small>Yogyakarta</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimoni 2 -->
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm p-3">
+          <img src="https://randomuser.me/api/portraits/women/45.jpg"
+               class="rounded-circle mx-auto"
+               style="width:100px; height:100px; object-fit:cover;"
+               alt="">
+          <div class="card-body">
+            <h5>Siti Aminah</h5>
+            <p>"Produknya unik dan kualitas premium. Sangat recommended!"</p>
+            <small>Bantul</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimoni 3 -->
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm p-3">
+          <img src="https://randomuser.me/api/portraits/men/55.jpg"
+               class="rounded-circle mx-auto"
+               style="width:100px; height:100px; object-fit:cover;"
+               alt="">
+          <div class="card-body">
+            <h5>Ahmad Rizky</h5>
+            <p>"Pelayanan cepat dan ramah. Barang sampai dengan aman."</p>
+            <small>Sleman</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-4">
+  <div class="container">
+    <h2 class="text-center mb-4">FAQ</h2>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">Apakah bisa custom pesanan?</button></h2>
+        <div id="faq1" class="accordion-collapse collapse show"><div class="accordion-body">Ya, kami menerima pesanan custom sesuai kebutuhan pelanggan.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">Apakah melayani pengiriman luar kota?</button></h2>
+        <div id="faq2" class="accordion-collapse collapse"><div class="accordion-body">Ya, kami melayani pengiriman ke seluruh Indonesia.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq4">Apakah tersedia pembelian grosir?</button></h2>
+        <div id="faq4" class="accordion-collapse collapse"><div class="accordion-body">Ya, kami melayani pembelian grosir untuk reseller, souvenir acara, dan kebutuhan usaha lainnya.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="bg-light py-4">
+  <br>
+  <div class="container">
+    <h2 class="text-center mb-4">Hubungi Kami & Lokasi Kami</h2>
+    <div class="row g-4 align-items-start">
+      <div class="col-md-6">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Nama</label>
+            <input type="text" class="form-control" placeholder="Masukkan nama" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="Masukkan email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Pesan</label>
+            <textarea class="form-control" rows="5" placeholder="Tulis pesan..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Kirim Pesan</button>
+        </form>
+      </div>
+
+
+      <div class="col-md-6">
+        <h4>Lokasi Kami</h4>
+        <p>JL. Kaligesing, Bulu, Giripurwo, Kec. Girimulyo, Kab. Kulon Progo, DIY</p>
+        <iframe src="https://www.google.com/maps?q=Kulon+Progo&output=embed" width="100%" height="350" style="border:0; border-radius:10px;" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<footer style="background: linear-gradient(135deg, #5c3b23, #8b5e3c); color:white;">
+  <div class="container py-5">
+    <div class="row text-start">
+
+      <!-- Brand -->
+      <div class="col-md-4 mb-4">
+        <h4 class="fw-bold">🧺 Anyaman Morincraft</h4>
+        <p>
+          Kerajinan anyaman khas Kulon Progo dengan kualitas terbaik, 
+          ramah lingkungan, dan dibuat oleh pengrajin lokal berpengalaman.
+        </p>
+      </div>
+
+      <!-- Menu -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold">Tautan Cepat</h5>
+        <ul class="list-unstyled">
+          <li><a href="#tentang" class="text-white text-decoration-none">Tentang Kami</a></li>
+          <li><a href="#produk" class="text-white text-decoration-none">Produk</a></li>
+          <li><a href="#faq" class="text-white text-decoration-none">FAQ</a></li>
+          <li><a href="#kontak" class="text-white text-decoration-none">Kontak</a></li>
+        </ul>
+      </div>
+
+      <!-- Kontak -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold">Hubungi Kami</h5>
+        <p class="mb-1">📧 anyamanmorincraft@gmail.com</p>
+        <p class="mb-2">📞 +62 812 3456 7890</p>
+
+      <div class="d-flex gap-3 fs-5">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+        <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+        <a href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr style="border-color: rgba(255,255,255,0.3);">
+
+    <div class="text-center">
+      <small>© 2026 Anyaman Morincraft. Made with ❤️</small>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Logic JavaScript tetap sama seperti sebelumnya
+const produkData=[
+  {id:1,nama:'Keranjang Anyaman',kategori:'keranjang',harga:50000,img:'https://image.made-in-china.com/202f0j00hBWcUQiJrqoA/Woven-Straw-Basket-Natural-Laundry-Storage-Sea-Grass-Baskets-with-Handle-for-Home-Decor.webp'},
+  {id:2,nama:'Tas Anyaman',kategori:'tas',harga:75000,img:'https://image.made-in-china.com/2f0j00DVSGRunsbLci/Handwoven-Rattan-Hand-Bag-Beach-Bag-Fashion-Bags-Natural.webp'},
+  {id:3,nama:'Tikar Anyaman',kategori:'tikar',harga:90000,img:'https://img.lazcdn.com/g/p/a686d73bd1c5c7dab7c65b7533f68fa5.jpg_720x720q80.jpg'}
+];
+
+let cart=[];
+let kategoriAktif='all';
+
+function formatRupiah(n){return n.toLocaleString('id-ID');}
+
+function renderProduk(){
+  const list=document.getElementById('produkList');
+  const keyword=document.getElementById('searchBox').value.toLowerCase();
+  list.innerHTML='';
+
+  produkData
+    .filter(p=>kategoriAktif==='all'||p.kategori===kategoriAktif)
+    .filter(p=>p.nama.toLowerCase().includes(keyword))
+    .forEach(p=>{
+      list.innerHTML+=`<div class="col-12 col-sm-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="${p.img}" class="card-img-top">
+          <div class="card-body d-flex flex-column">
+            <h5>${p.nama}</h5>
+            <div class="text-warning mb-2">★★★★★</div>
+            <p class="fw-bold">Rp ${formatRupiah(p.harga)}</p>
+            <button class="btn btn-primary mt-auto" onclick="addToCart(${p.id})">Tambah ke Keranjang</button>
+          </div>
+        </div>
+      </div>`;
+    });
+}
+
+function addToCart(id){
+  const produk=produkData.find(p=>p.id===id);
+  cart.push(produk);
+  updateCart();
+}
+
+function removeItem(index){
+  cart.splice(index,1);
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById('cartCount').innerText=cart.length;
+  const list=document.getElementById('cartItems');
+  const total=cart.reduce((s,p)=>s+p.harga,0);
+  list.innerHTML='';
+  cart.forEach((p,i)=>{
+    list.innerHTML+=`<li class="list-group-item d-flex justify-content-between align-items-center">
+      ${p.nama}
+      <button class="btn btn-sm btn-danger" onclick="removeItem(${i})">✖</button>
+    </li>`;
+  });
+  document.getElementById('totalHarga').innerText=formatRupiah(total);
+}
+
+function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'}
+function filterProduk(kat){kategoriAktif=kat;renderProduk();}
+
+document.getElementById('searchBox').addEventListener('input',renderProduk);
+renderProduk();
+</script>
+</body>
+</html>
